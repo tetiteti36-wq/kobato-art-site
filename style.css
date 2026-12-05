@@ -976,6 +976,13 @@ img {
     font-size: 1.1rem;
 }
 
+.contact-area p.contact-mail {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    text-align: center;
+    word-break: break-all;
+}
+
 /* Footer */
 .footer {
     background-color: #1a1a1a;
