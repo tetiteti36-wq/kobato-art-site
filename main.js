@@ -77,6 +77,46 @@ document.querySelectorAll('.story-toggle').forEach(btn => {
     });
 });
 
+// 口座番号コピーボタン
+document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        const text = targetEl.textContent.trim();
+        const label = btn.querySelector('.copy-btn-label');
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+            } catch {}
+        }
+        if (!copied) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch {}
+        }
+        if (copied) {
+            if (label) label.textContent = 'コピーしました';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                if (label) label.textContent = 'コピー';
+                btn.classList.remove('copied');
+            }, 2000);
+        } else if (label) {
+            label.textContent = 'コピーできませんでした';
+        }
+    });
+});
+
 // Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
